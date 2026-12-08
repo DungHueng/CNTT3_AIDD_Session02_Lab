@@ -20,6 +20,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 | 1 | Không thấy chỗ hỏng; diff chỉ thêm hàm `rename` và câu hướng dẫn | `git diff --stat`: `todo.js | 13 ++++++++++++-`; `node ../starter/kiem_thu/chay.js 1`: # tests 12, # pass 12 | Giữ |
 | 2 | Ngày không có thật `2026-02-30` vẫn được nhận và bị đổi lặng lẽ thành `2026-03-02` (`new Date()` tự cộng dồn ngày) | `node todo.js add Gửi-lịch --due 2026-02-30`: mã thoát 0, `list` in `(hạn 2026-03-02)`; `node ../starter/kiem_thu/chay.js 2`: # pass 18, # fail 1 (not ok 16 - 2.4 ngày không có thật) | Sửa: tự sửa tay, dựng lại ngày bằng `Date.UTC` rồi so năm, tháng, ngày với chuỗi gốc; chạy lại `node ../starter/kiem_thu/chay.js 2`: # pass 19 |
 | 2 | Hạn in giống nhau ở ba múi giờ, ngày nhuận 2028-02-29 được nhận, `10/12/2026` và `2026-13-01` bị từ chối | `TZ=America/Los_Angeles node todo.js list`: `#1 [ ] B (hạn 2026-12-10)` (giống UTC, Asia/Ho_Chi_Minh); `node todo.js add Y --due 10/12/2026`: mã thoát 1 | Giữ: lưu nguyên chuỗi ngày, không đổi qua giờ địa phương |
+| 3 | Không thấy chỗ hỏng: xóa việc giữa giữ số các việc còn lại, số đã xóa không bị dùng lại, gõ nhầm (xóa lại, thiếu số, `abc`, `-1`, `1.5`) đều bị từ chối | `node todo.js delete 2` lần hai: `Không có việc #2.` mã thoát 1; `node todo.js add D` sau khi xóa #2: `Đã thêm #4: D`; `node ../starter/kiem_thu/chay.js 3`: # tests 25, # pass 25 | Giữ |
 
 ## 2. Số liệu từng lần
 
@@ -30,4 +31,4 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 | 0 | 1 (`?? todo.js`) | 7/8 | 8/8 | 1 | 0 |
 | 1 | 1 (`M todo.js`) | 12/12 | 12/12 | 1 | 0 |
 | 2 | 1 (`M todo.js`) | 18/19 | 19/19 | 1 | 0 |
-| 3 | ... | ... | ... | ... | ... |
+| 3 | 1 (`M todo.js`) | 25/25 | 25/25 | 1 | 0 |
