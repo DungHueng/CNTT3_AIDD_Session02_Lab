@@ -3,7 +3,7 @@
 Mức AI: AI-2 (làm cùng Claude Code, ghi nhật ký).
 
 - Họ tên: Hoàng Trung Dũng
-- Lớp: ...
+- Lớp: CNTT3
 - Bản Claude Code (`claude --version`): không dùng Claude Code; mã do Claude (Opus 5.5, ứng dụng Claude) viết theo đúng từng câu yêu cầu, không đọc trước bộ test
 - Chế độ đã dùng: mỗi lần chỉ gửi đúng câu yêu cầu cho sẵn; commit, chạy test, ghi nhật ký sau mỗi lần
 - Ngày làm: 08/12/2026
