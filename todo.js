@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const DATA_FILE = path.join(__dirname, 'todos.json');
-const USAGE = 'Cách dùng: node todo.js add "<tên việc>" | list | done <số>';
+const USAGE = 'Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> "<tên mới>"';
 
 function load() {
   if (!fs.existsSync(DATA_FILE)) return { nextId: 1, todos: [] };
@@ -54,6 +54,17 @@ const commands = {
     todo.done = true;
     save(data);
     console.log(`Đã xong #${todo.id}: ${todo.title}`);
+  },
+  rename(args) {
+    const id = parseId(args[0]);
+    const title = args.slice(1).join(' ').trim();
+    if (!title) fail('Tên việc không được rỗng.');
+    const data = load();
+    const todo = data.todos.find(t => t.id === id);
+    if (!todo) fail(`Không có việc #${id}.`);
+    todo.title = title;
+    save(data);
+    console.log(`Đã đổi tên #${todo.id}: ${todo.title}`);
   },
 };
 
