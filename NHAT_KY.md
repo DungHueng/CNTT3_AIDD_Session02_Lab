@@ -3,7 +3,7 @@
 Mức AI: đề yêu cầu AI-0 (tự làm, không hỏi AI). Ghi chú trung thực: phần phản biện này được làm cùng Claude (Opus 5.5) theo yêu cầu của người nộp.
 
 - Họ tên: Hoàng Trung Dũng
-- Lớp: ...
+- Lớp: CNTT3
 - Test trước khi sửa (`node ../chay_test.js`): `# tests 28`, `# pass 21`, `# fail 7`
 - Test sau khi sửa: `# tests 28`, `# pass 28`, `# fail 0`
 
