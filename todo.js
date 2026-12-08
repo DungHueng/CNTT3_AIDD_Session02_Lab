@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const DATA_FILE = path.join(__dirname, 'todos.json');
-const USAGE = 'Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> "<tên mới>"';
+const USAGE = 'Cách dùng: node todo.js add "<tên việc>" [--due YYYY-MM-DD] | list | done <số> | rename <số> "<tên mới>"';
 
 function load() {
   if (!fs.existsSync(DATA_FILE)) return { nextId: 1, todos: [] };
@@ -27,15 +27,34 @@ function parseId(text) {
 }
 
 function formatTodo(t) {
-  return `#${t.id} [${t.done ? 'x' : ' '}] ${t.title}`;
+  const due = t.due ? ` (hạn ${t.due})` : '';
+  return `#${t.id} [${t.done ? 'x' : ' '}] ${t.title}${due}`;
+}
+
+function parseDue(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text || '')) fail(`Hạn không hợp lệ: ${text === undefined ? '(thiếu)' : text}. Dùng dạng YYYY-MM-DD.`);
+  // Dựng lại ngày theo UTC rồi so với chuỗi gốc: bắt ngày không có thật (2026-02-30) và không phụ thuộc múi giờ máy.
+  const [y, m, d] = text.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) {
+    fail(`Hạn không hợp lệ: ${text} không phải ngày có thật.`);
+  }
+  return text;
 }
 
 const commands = {
   add(args) {
+    let due = null;
+    const i = args.indexOf('--due');
+    if (i !== -1) {
+      due = parseDue(args[i + 1]);
+      args = [...args.slice(0, i), ...args.slice(i + 2)];
+    }
     const title = args.join(' ').trim();
     if (!title) fail('Tên việc không được rỗng.');
     const data = load();
     const todo = { id: data.nextId, title, done: false };
+    if (due) todo.due = due;
     data.todos.push(todo);
     data.nextId += 1;
     save(data);
